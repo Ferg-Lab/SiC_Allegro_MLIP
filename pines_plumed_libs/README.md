@@ -4,14 +4,14 @@ This repository provides custom PLUMED modules that can be compiled as dynamic l
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 
 Each directory contains a C++ source file that can be compiled into a PLUMED-compatible dynamic library.
 
 ---
 
-## ⚙️ Compilation Instructions
+## Compilation Instructions
 
 Ensure that **PLUMED v2.8** or **v2.9** is installed and accessible from your command line.
 
@@ -33,7 +33,7 @@ This will create another shared library (e.g., ANNB.so).
 
 ---
 
-🧩 Using the Libraries in PLUMED
+## Using the Libraries in PLUMED
 
 Once compiled, you can load the libraries in your plumed.dat input file as follows:
 ```bash
