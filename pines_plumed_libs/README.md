@@ -31,16 +31,21 @@ plumed mklib ANNB.cpp
 ```
 This will create another shared library (e.g., ANNB.so).
 
+---
+
 🧩 Using the Libraries in PLUMED
 
 Once compiled, you can load the libraries in your plumed.dat input file as follows:
+```bash
 LOAD FILE=./piv/PINESPIV.so
 LOAD FILE=./annbfunc/ANNB.so
-
+```
 
 After loading, the corresponding PLUMED actions defined in these libraries will be available in your simulation input.
 
 Example usage in a plumed.dat file:
+
+```bash
 LOAD FILE=./piv/PINESPIV.so
 LOAD FILE=./annbfunc/ANNB.so
 
@@ -51,4 +56,4 @@ piv: PINESPIV ...
 bias: ANNB ...
 # (your ANN biasing parameters here)
 ...
-
+```
