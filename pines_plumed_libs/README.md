@@ -21,7 +21,7 @@ Ensure that **PLUMED v2.8** or **v2.9** is installed and accessible from your co
 cd ./piv
 plumed mklib PINESPIV.cpp
 ```
-This will produce a shared library (e.g., PINESPIV.so) in the same directory.
+This will produce a shared library (e.g., **PINESPIV.so**) in the same directory.
 
 ### 2. Compile the ANN Bias Function Library
 
@@ -29,7 +29,7 @@ This will produce a shared library (e.g., PINESPIV.so) in the same directory.
 cd ./annbfunc
 plumed mklib ANNB.cpp
 ```
-This will create another shared library (e.g., ANNB.so).
+This will create another shared library (e.g., **ANNB.so**).
 
 ---
 
