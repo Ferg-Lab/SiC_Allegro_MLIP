@@ -1,0 +1,42 @@
+#
+units	         metal
+atom_style       atomic
+
+
+## Specifying system
+variable         HOME string "./"
+variable         DEFECT string 'v-v'      #v-v; vv; vc; vsi 
+
+## Reading corresponding data
+read_data        ${HOME}/ini_${DEFECT}.data
+
+pair_style       allegro6464
+pair_coeff       * * deployed_model_q_0_s_1.pth C Si
+
+
+
+neighbor         2. bin
+neigh_modify     every 1 delay 0 check yes
+
+velocity         all create 1500 892067  mom yes rot yes dist gaussian
+
+timestep         0.001   # 1 fs
+
+fix              1 all nvt temp 1500 1500 0.1
+
+# equilibration ~ 15 ps
+thermo           1000
+thermo_style     custom  step  temp pe etotal
+
+run              15000    # equilibration
+
+# production
+reset_timestep   0
+
+thermo           1000
+thermo_style     custom  step  temp pe etotal
+dump             1 all custom 100 dump.lammpstrj id type x y z
+
+#fix              ssages all ssages
+fix              pl all plumed plumedfile plumed_parameterized.dat outfile p.log
+run              10000000
