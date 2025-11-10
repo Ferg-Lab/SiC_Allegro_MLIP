@@ -29,6 +29,8 @@ cd nequip-0.6.0
 pip install -e .
 ```
 
+This nequip module was obtained from the Materials Intelligence Group @ Harvard University Github page (https://github.com/mir-group/nequip). Nequip module has been modified to add the LJ prior part. 
+
 ##  4. Install Allegro
 
 Next, navigate to the **allegro-0.2.0** subfolder and install it:
@@ -37,5 +39,7 @@ Next, navigate to the **allegro-0.2.0** subfolder and install it:
 cd ../allegro-0.2.0
 pip install -e .
 ```
+
+This allegro module was obtained from the Materials Intelligence Group @ Harvard University Github page (https://github.com/mir-group/allegro). This particular version is not currently available. Therefore, we have added it here.
 
 

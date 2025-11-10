@@ -1,0 +1,62 @@
+run_name: minimal
+seed: 123
+dataset_seed: 456
+
+default_dtype: float64
+model_dtype: float32
+allow_tf32: false
+
+model_builders:
+ - allegro.model.Allegro
+ - PerSpeciesRescale
+ - StressForceOutput
+ - RescaleEnergyEtc
+
+avg_num_neighbors: auto
+l_max: 2
+parity: o3_full
+
+# Allegro layers:
+num_layers: 2
+env_embed_multiplicity: 8
+
+two_body_latent_mlp_latent_dimensions: [64, 64]
+two_body_latent_mlp_nonlinearity: silu
+two_body_latent_mlp_initialization: normal  # normal is closer to a trained weight distribution for numerics
+
+latent_mlp_latent_dimensions: [64, 64]
+latent_mlp_nonlinearity: silu
+latent_mlp_initialization: normal
+
+env_embed_mlp_latent_dimensions: []
+env_embed_mlp_nonlinearity: null
+env_embed_mlp_initialization: normal
+# - end allegro layers -
+
+# Final MLP to go from Allegro latent space to edge energies:
+edge_eng_mlp_latent_dimensions: [64]
+edge_eng_mlp_nonlinearity: null
+edge_eng_mlp_initialization: normal
+
+dataset: ase
+dataset_file_name: aspirin.xyz
+chemical_symbols:
+  - H
+  - O
+  - C
+
+# logging
+wandb: false
+# verbose: debug
+
+# training
+n_train: 5
+n_val: 5
+batch_size: 1
+max_epochs: 1
+
+# loss function
+loss_coeffs: forces
+
+# optimizer
+optimizer_name: Adam

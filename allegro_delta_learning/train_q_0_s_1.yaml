@@ -166,7 +166,7 @@ n_train: 600
 n_val: 200
 
 # batch size, we found it important to keep this small for most applications including forces (1-5); for energy-only training, higher batch sizes work better
-batch_size: 2
+batch_size: 5
 
 # stop training after _ number of epochs, we set a very large number here, it won't take this long in practice and we will use early stopping instead
 max_epochs: 10000

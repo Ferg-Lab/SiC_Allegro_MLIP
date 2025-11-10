@@ -31,7 +31,7 @@ Next, subtract the constant V₀ energy term by running:
 python scaled_data_creation.py
 ```
 
-This script adjusts the energies of all conformations by subtracting $`V_0`$.
+This script adjusts the energies of all conformations by subtracting $`V_0`$. Running this script will create files with scaled energies which will used in subsequent Allergo training.
 Note: Removing a constant energy term does not affect the model’s accuracy or Allegro’s molecular dynamics capabilities.
 
 

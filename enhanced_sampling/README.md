@@ -1,4 +1,4 @@
-#Enhanced Sampling with LAMMPS + PLUMED + KOKKOS + Allegro
+# Enhanced Sampling with LAMMPS + PLUMED + KOKKOS + Allegro
 
 This repository contains scripts and input files to perform GPU-accelerated enhanced sampling molecular dynamics simulations using LAMMPS, PLUMED, and the Allegro machine learning force field. KOKKOS is used to enable GPU acceleration, and PLUMED provides enhanced sampling capabilities.
 
